@@ -7,6 +7,7 @@
 <link rel="icon" type="image/png" href="favicon.ico">
 <link rel="apple-touch-icon" href="favicon.ico">
 <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,600,700,800,900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   :root {
     --blue: #2563FF;
@@ -130,10 +131,12 @@
   .form-group select option { background: #1a2235; color: #fff; }
   .btn-submit { width: 100%; background: linear-gradient(90deg, var(--blue), var(--violet)); border: none; color: #fff; padding: 16px; border-radius: 12px; font-family: 'Satoshi', sans-serif; font-size: 16px; font-weight: 800; cursor: pointer; margin-top: 8px; transition: opacity .2s, transform .15s; }
   .btn-submit:hover { opacity: .9; transform: translateY(-1px); }
+  .btn-submit:disabled { opacity: .6; cursor: not-allowed; transform: none; }
   .success-msg { display: none; text-align: center; padding: 32px; }
   .success-msg .check { width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, var(--blue), var(--violet)); display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 16px; }
   .success-msg h3 { font-size: 20px; font-weight: 800; margin-bottom: 8px; }
   .success-msg p { font-size: 14px; color: var(--muted); }
+  .form-error { display: none; background: rgba(255,77,109,0.1); border: 1px solid rgba(255,77,109,0.3); color: #FF8FA3; font-size: 12px; padding: 10px 14px; border-radius: 8px; margin-bottom: 14px; text-align: left; }
 
   /* FOOTER */
   footer { background: var(--dark3); border-top: 1px solid var(--border); padding: 28px 40px; display: flex; align-items: center; justify-content: space-between; }
@@ -233,7 +236,6 @@
           <stop offset="100%" style="stop-color:#7B3FF2;stop-opacity:0"/>
         </radialGradient>
       </defs>
-      <!-- grilla -->
       <line x1="0" y1="45"  x2="700" y2="45"  stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
       <line x1="0" y1="90"  x2="700" y2="90"  stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
       <line x1="0" y1="135" x2="700" y2="135" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
@@ -242,17 +244,12 @@
       <line x1="350" y1="0" x2="350" y2="165" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
       <line x1="466" y1="0" x2="466" y2="165" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
       <line x1="583" y1="0" x2="583" y2="165" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
-      <!-- área -->
       <path d="M0,150 C30,148 50,152 84,144 C114,137 130,128 166,120 C196,113 214,122 248,113 C280,104 296,90 334,82 C366,75 386,85 420,76 C454,67 470,52 508,44 C542,37 562,46 597,39 C626,33 658,27 700,24 L700,165 L0,165 Z" fill="url(#fillG)"/>
-      <!-- línea -->
       <path d="M0,150 C30,148 50,152 84,144 C114,137 130,128 166,120 C196,113 214,122 248,113 C280,104 296,90 334,82 C366,75 386,85 420,76 C454,67 470,52 508,44 C542,37 562,46 597,39 C626,33 658,27 700,24" fill="none" stroke="url(#lineG)" stroke-width="2.5" stroke-linecap="round"/>
-      <!-- línea punteada vertical -->
       <line x1="700" y1="24" x2="700" y2="165" stroke="#7B3FF2" stroke-width="1" stroke-dasharray="3,4" opacity="0.3"/>
-      <!-- punto -->
       <circle cx="700" cy="24" r="16" fill="url(#dotG)"/>
       <circle cx="700" cy="24" r="5"  fill="#7B3FF2"/>
       <circle cx="700" cy="24" r="2.5" fill="#fff" opacity="0.95"/>
-      <!-- meses -->
       <text x="10"  y="180" font-size="11" fill="#556677" font-family="Satoshi,sans-serif">Ene</text>
       <text x="120" y="180" font-size="11" fill="#556677" font-family="Satoshi,sans-serif">Feb</text>
       <text x="237" y="180" font-size="11" fill="#556677" font-family="Satoshi,sans-serif">Mar</text>
@@ -271,7 +268,6 @@
       <div>
         <div class="metric-num">+500</div>
         <div class="metric-lbl">Créditos activos</div>
-        
       </div>
     </div>
     <div class="metric">
@@ -279,7 +275,6 @@
       <div>
         <div class="metric-num">+$100M</div>
         <div class="metric-lbl">En créditos otorgados</div>
-        
       </div>
     </div>
     <div class="metric">
@@ -287,7 +282,6 @@
       <div>
         <div class="metric-num" style="font-size:16px;">Aprobación</div>
         <div class="metric-lbl">Inmediata</div>
-        
       </div>
     </div>
     <div class="metric">
@@ -295,7 +289,6 @@
       <div>
         <div class="metric-num">3 a 12</div>
         <div class="metric-lbl">Cuotas disponibles</div>
-        
       </div>
     </div>
   </div>
@@ -404,13 +397,14 @@
   <p class="section-sub fade-up">Completá el formulario y te contactamos en menos de 24hs.</p>
   <div class="form-wrapper fade-up">
     <div id="form-content">
+      <div class="form-error" id="form-error"></div>
       <div class="form-row">
         <div class="form-group"><label>Nombre del comercio</label><input type="text" id="comercio" placeholder="Ej: Ropa El Centro"></div>
         <div class="form-group"><label>Responsable</label><input type="text" id="responsable" placeholder="Nombre y apellido"></div>
       </div>
       <div class="form-row">
         <div class="form-group"><label>Email</label><input type="email" id="email" placeholder="comercio@ejemplo.com"></div>
-        <div class="form-group"><label>Teléfono</label><input type="tel" id="telefono" placeholder="+54 11 0000-0000"></div>
+        <div class="form-group"><label>Teléfono (WhatsApp)</label><input type="tel" id="telefono" placeholder="11 0000-0000" maxlength="14"></div>
       </div>
       <div class="form-row">
         <div class="form-group">
@@ -430,24 +424,33 @@
             <option>Otro</option>
           </select>
         </div>
-        <div class="form-group">
-          <label>Cantidad de sucursales</label>
-          <select id="sucursales">
+        <div class="form-group"><label>Facturación mensual aprox.</label>
+          <select id="facturacion">
             <option value="" disabled selected>Seleccioná</option>
-            <option>1</option>
-            <option>2 – 5</option>
-            <option>6 – 10</option>
-            <option>+10</option>
+            <option>Menos de $2M</option>
+            <option>$2M – $5M</option>
+            <option>$5M – $10M</option>
+            <option>$10M – $20M</option>
+            <option>Más de $20M</option>
           </select>
         </div>
       </div>
-      <button class="btn-submit" onclick="enviarFormulario()">Enviar solicitud →</button>
+      <div class="form-row">
+        <div class="form-group"><label>Localidad</label><input type="text" id="localidad" placeholder="Ej: Guernica"></div>
+        <div class="form-group"><label>Provincia</label><input type="text" id="provincia" placeholder="Ej: Buenos Aires"></div>
+      </div>
+      <!-- Honeypot anti-spam: campo invisible para humanos, si un bot lo completa se descarta el envío -->
+      <div style="position:absolute; left:-9999px; opacity:0;" aria-hidden="true">
+        <label for="sitio_web">No completar este campo</label>
+        <input type="text" id="sitio_web" name="sitio_web" tabindex="-1" autocomplete="off">
+      </div>
+      <button class="btn-submit" id="btn-submit" onclick="enviarFormulario()">Enviar solicitud →</button>
     </div>
     <div class="success-msg" id="success-msg">
       <div class="check">✓</div>
       <h3>¡Solicitud enviada!</h3>
-      <p>Te vamos a contactar en menos de 24hs.<br>También podés escribirnos directo por WhatsApp.</p>
-      <a href="https://wa.me/5491132300112" target="_blank" class="btn-primary" style="margin-top:20px;">Ir a WhatsApp</a>
+      <p>Muchas gracias por tu solicitud. El equipo la analizará y te contactará a la brevedad.</p>
+      <a href="https://wa.me/5491132300112" target="_blank" class="btn-outline" style="margin-top:20px;">Consultar por WhatsApp</a>
     </div>
   </div>
 </section>
@@ -468,22 +471,91 @@
   }, { threshold: 0.1 });
   document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
 
-  function enviarFormulario() {
-    const comercio    = document.getElementById('comercio').value.trim();
-    const responsable = document.getElementById('responsable').value.trim();
-    const email       = document.getElementById('email').value.trim();
-    const telefono    = document.getElementById('telefono').value.trim();
-    const rubro       = document.getElementById('rubro').value;
-    const sucursales  = document.getElementById('sucursales').value;
-    if (!comercio || !responsable || !email || !telefono || !rubro || !sucursales) {
-      alert('Por favor completá todos los campos.');
+  // --- Configuración Supabase ---
+  // TODO Yamil: reemplazar por los valores reales de Settings → API en Supabase
+  const SUPABASE_URL = 'https://qixmgrbkqdfponvnkajv.supabase.co';
+  const SUPABASE_ANON_KEY = 'sb_publishable_vRXwjFYTtZ0fOiae4gnS9Q_2HRSUhYl';
+  const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+  function mostrarError(msg) {
+    const errBox = document.getElementById('form-error');
+    errBox.textContent = msg;
+    errBox.style.display = 'block';
+  }
+
+  function limpiarError() {
+    document.getElementById('form-error').style.display = 'none';
+  }
+
+  function getUTM(param) {
+    return new URLSearchParams(window.location.search).get(param) || null;
+  }
+
+  async function enviarFormulario() {
+    limpiarError();
+
+    const comercio     = document.getElementById('comercio').value.trim();
+    const responsable  = document.getElementById('responsable').value.trim();
+    const email        = document.getElementById('email').value.trim();
+    const telefonoRaw  = document.getElementById('telefono').value.trim();
+    const rubro        = document.getElementById('rubro').value;
+    const facturacion  = document.getElementById('facturacion').value;
+    const localidad    = document.getElementById('localidad').value.trim();
+    const provincia    = document.getElementById('provincia').value.trim();
+    const honeypot     = document.getElementById('sitio_web').value;
+
+    // Honeypot: si un bot completó este campo oculto, descartamos en silencio
+    if (honeypot) {
       return;
     }
-    const msg = `Hola! Soy ${responsable} de *${comercio}*.\n\n📋 *Solicitud de comercio Wyro*\n- Responsable: ${responsable}\n- Email: ${email}\n- Teléfono: ${telefono}\n- Rubro: ${rubro}\n- Sucursales: ${sucursales}`;
-    const url = `https://wa.me/5491132300112?text=${encodeURIComponent(msg)}`;
+
+    if (!comercio || !responsable || !email || !telefonoRaw || !rubro || !facturacion || !localidad || !provincia) {
+      mostrarError('Por favor completá todos los campos.');
+      return;
+    }
+
+    // Teléfono: solo dígitos, código de área + número (10 dígitos en Argentina)
+    const telefonoLimpio = telefonoRaw.replace(/\D/g, '');
+    if (telefonoLimpio.length !== 10) {
+      mostrarError('El teléfono debe tener 10 dígitos (código de área + número), sin el +549. Ej: 1112345678');
+      return;
+    }
+    const telefonoCompleto = '549' + telefonoLimpio;
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      mostrarError('Ingresá un email válido.');
+      return;
+    }
+
+    const btn = document.getElementById('btn-submit');
+    btn.disabled = true;
+    btn.textContent = 'Enviando...';
+
+    const { error } = await supabaseClient.from('leads').insert({
+      nombre_responsable: responsable,
+      nombre_comercio: comercio,
+      rubro: rubro,
+      telefono: telefonoCompleto,
+      email: email,
+      localidad: localidad,
+      provincia: provincia,
+      facturacion_aprox: facturacion,
+      utm_source: getUTM('utm_source'),
+      utm_medium: getUTM('utm_medium'),
+      utm_campaign: getUTM('utm_campaign')
+    });
+
+    if (error) {
+      console.error('Error al guardar el lead:', error);
+      mostrarError('Ocurrió un error al enviar tu solicitud. Por favor intentá de nuevo o escribinos por WhatsApp.');
+      btn.disabled = false;
+      btn.textContent = 'Enviar solicitud →';
+      return;
+    }
+
     document.getElementById('form-content').style.display = 'none';
     document.getElementById('success-msg').style.display = 'block';
-    setTimeout(() => { window.open(url, '_blank'); }, 800);
   }
 </script>
 </body>
