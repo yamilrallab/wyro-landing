@@ -356,7 +356,7 @@ details.faq[open] .faq-sign{transform:rotate(45deg)}
         <label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Nombre del comercio<input type="text" name="comercio" required maxlength="120" autocomplete="organization" placeholder="Mi Comercio" style="padding: 14px 16px; border-radius: 12px; border: 1.5px solid #D5DAE5; font-size: 16px"></label>
       </div>
       <div style="display: flex; flex-wrap: wrap; gap: 16px">
-        <label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Rubro<select name="rubro" required style="padding: 14px 16px; border-radius: 12px; border: 1.5px solid #D5DAE5; font-size: 16px; background: #FFFFFF"><option value="" disabled selected>Elegí tu rubro</option><option>Constructoras y viviendas</option><option>Materiales de construcción</option><option>Ferretería</option><option>Electrodomésticos</option><option>Muebles</option><option>Indumentaria</option><option>Celulares y tecnología</option><option>Motos y bicis</option><option>Otro</option></select></label>
+        <label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Rubro<select name="rubro" required style="padding: 14px 16px; border-radius: 12px; border: 1.5px solid #D5DAE5; font-size: 16px; background: #FFFFFF"><option value="" disabled selected>Elegí tu rubro</option><option>Construcción</option><option>Materiales de construcción</option><option>Ferretería</option><option>Electrodomésticos</option><option>Mueblería y Deco</option><option>Tecnología</option><option>Indumentaria</option><option>Calzado</option><option>Artículos deportivos</option><option>Motos</option><option>Bicicletas</option><option>Óptica</option><option>Otro</option></select></label>
         <label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Localidad<input type="text" name="localidad" required maxlength="100" placeholder="Tu ciudad" style="padding: 14px 16px; border-radius: 12px; border: 1.5px solid #D5DAE5; font-size: 16px"></label>
       </div>
       <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">WhatsApp<input type="tel" name="whatsapp" required maxlength="20" inputmode="tel" autocomplete="tel-national" placeholder="11 2345 6789" style="padding: 14px 16px; border-radius: 12px; border: 1.5px solid #D5DAE5; font-size: 16px"></label>
@@ -415,8 +415,51 @@ details.faq[open] .faq-sign{transform:rotate(45deg)}
   var SUPABASE_ANON_KEY = 'sb_publishable_vRXwjFYTtZ0fOiae4gnS9Q_2HRSUhYl';
   var WHATSAPP = 'https://wa.me/5491121585520?text=Hola%2C%20tengo%20un%20comercio%20y%20quiero%20informaci%C3%B3n%20sobre%20Wyro';
 
+  // Respaldo si la tabla rubros no responde: EXACTAMENTE la lista de la base y la de
+  // linepay (src/utils/rubros.js). Es la misma que viene escrita en el select.
+  var RUBROS_RESPALDO = ['Construcción', 'Materiales de construcción', 'Ferretería', 'Electrodomésticos',
+    'Mueblería y Deco', 'Tecnología', 'Indumentaria', 'Calzado', 'Artículos deportivos', 'Motos',
+    'Bicicletas', 'Óptica', 'Otro'];
+
   var form = document.getElementById('lead-form');
   if (!form) return;
+  var cliente = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+  // Sin repetidos y con "Otro" siempre una sola vez, al final
+  function ordenarRubros(nombres) {
+    var vistos = {}, lista = [];
+    nombres.forEach(function (n) {
+      n = String(n || '').trim();
+      if (n && n !== 'Otro' && !vistos[n]) { vistos[n] = true; lista.push(n); }
+    });
+    lista.push('Otro');
+    return lista;
+  }
+
+  function llenarRubros(nombres) {
+    var select = form.querySelector('select[name="rubro"]');
+    var elegido = select.value;
+    var lista = ordenarRubros(nombres);
+    while (select.options.length > 1) select.remove(1); // deja "Elegí tu rubro"
+    lista.forEach(function (n) {
+      var o = document.createElement('option');
+      o.textContent = n;
+      select.appendChild(o);
+    });
+    if (elegido && lista.indexOf(elegido) !== -1) select.value = elegido;
+  }
+
+  // El select ya trae el respaldo escrito; si la base responde, se reemplaza por la lista de la base
+  llenarRubros(RUBROS_RESPALDO);
+  cliente.from('rubros').select('nombre, orden').order('orden').then(function (r) {
+    if (r.error || !r.data || !r.data.length) {
+      if (r.error) console.error('No se pudieron leer los rubros, uso el respaldo:', r.error);
+      return;
+    }
+    llenarRubros(r.data.map(function (x) { return x.nombre; }));
+  }, function (err) {
+    console.error('No se pudieron leer los rubros, uso el respaldo:', err);
+  });
   var errorBox = document.getElementById('lead-error');
   var boton = form.querySelector('button[type="submit"]');
   var textoBoton = boton.textContent;
@@ -482,7 +525,6 @@ details.faq[open] .faq-sign{transform:rotate(45deg)}
     boton.textContent = 'Enviando...';
     var resultado;
     try {
-      var cliente = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
       resultado = await cliente.from('leads').insert({
         nombre_responsable: nombre,
         nombre_comercio: comercio,
