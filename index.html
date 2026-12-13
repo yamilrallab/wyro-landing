@@ -19,6 +19,18 @@ details.faq summary::-webkit-details-marker{display:none}
 details.faq[open] .faq-sign{transform:rotate(45deg)}
 .faq-sign{transition:transform .2s}
 @media (max-width: 640px){ header nav{display:none!important} }
+@media (max-width: 640px){
+  .nav-bar{flex-wrap:nowrap!important;gap:8px!important;padding:12px 16px!important}
+  .nav-logo{gap:6px!important;flex-shrink:0}
+  .nav-logo img{width:28px!important;height:28px!important}
+  .nav-ctas{flex-wrap:nowrap!important;gap:6px!important}
+  .nav-ctas a{padding:9px 12px!important;font-size:12.5px!important;white-space:nowrap}
+  .ab-row{flex-direction:column!important;align-items:flex-start!important;gap:4px!important}
+  .ab-tag{width:auto!important;font-size:12px!important;font-weight:700!important;letter-spacing:1px;text-transform:uppercase}
+  .ab-row span:not(.ab-tag){font-size:16px!important}
+  .wa-float{width:52px!important;height:52px!important;right:16px!important;bottom:16px!important}
+  footer{padding-bottom:90px}
+}
 </style>
 </head>
 <body>
@@ -26,17 +38,17 @@ details.faq[open] .faq-sign{transform:rotate(45deg)}
 
 <!-- NAV -->
 <header style="border-bottom: 1px solid #ECEEF3; background: #FFFFFF">
-  <div style="max-width: 1200px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
-    <a href="#top" style="display: flex; align-items: center; gap: 10px; color: #0D1220">
+  <div class="nav-bar" style="max-width: 1200px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+    <a href="#top" class="nav-logo" style="display: flex; align-items: center; gap: 10px; color: #0D1220">
       <img src="/wyro-icon.png" alt="Wyro" style="width: 36px; height: 36px; object-fit: contain; flex-shrink: 0">
-      <span style="font-weight: 800; font-size: 22px; letter-spacing: -0.5px">wyro</span>
+      <span style="font-weight: 800; font-size: 22px; letter-spacing: -0.5px">Wyro</span>
     </a>
     <nav style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 15px; font-weight: 500">
       <a href="#como" style="color: #3A4256">Cómo funciona</a>
       <a href="#beneficios" style="color: #3A4256">Beneficios</a>
       <a href="#faq" style="color: #3A4256">Preguntas frecuentes</a>
     </nav>
-    <div style="display: flex; flex-wrap: wrap; gap: 10px">
+    <div class="nav-ctas" style="display: flex; flex-wrap: wrap; gap: 10px">
       <a href="/clientes" style="padding: 12px 18px; border-radius: 999px; border: 1.5px solid #D5DAE5; color: #0D1220; font-weight: 600; font-size: 14px">Soy cliente</a>
       <a href="#sumate" style="padding: 12px 20px; border-radius: 999px; background: #2563FF; color: #FFFFFF; font-weight: 700; font-size: 14px">Sumá tu comercio</a>
     </div>
@@ -60,6 +72,7 @@ details.faq[open] .faq-sign{transform:rotate(45deg)}
         </a>
       </div>
       <span style="font-size: 15px; font-weight: 700; color: #5B21D6">Alta GRATIS · Empezás a vender al instante</span>
+      <a href="/clientes" style="align-self: flex-start; margin-top: -12px; font-size: 15px; font-weight: 600; color: #2563FF; text-decoration: none; text-align: left">¿Ya sos cliente de Wyro? Gestioná tu cuenta →</a>
       <div style="display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 15px; font-weight: 600; color: #283048">
         
           <span style="display: flex; align-items: center; gap: 8px">
@@ -161,15 +174,15 @@ details.faq[open] .faq-sign{transform:rotate(45deg)}
     <div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
       <span style="font-size: 14px; font-weight: 700; color: #7B3FF2; letter-spacing: 1px">¿TE PASA ESTO?</span>
       <h2 style="margin: 0; font-size: clamp(28px, 5vw, 42px); line-height: 1.12; font-weight: 800; letter-spacing: -1px">El cliente quiere comprar, pero no tiene tarjeta.</h2>
-      <p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4A5266">Cada venta que se va por no poder financiar es plata que queda en la mesa. Con Wyro, esa venta se cierra en el mostrador, en minutos.</p>
+      <p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4A5266">Cada cliente que no puede financiar es una venta que se pierde. Con Wyro, esa venta se cierra en el mostrador, en minutos.</p>
     </div>
     <div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
-      <div style="display: flex; gap: 14px; align-items: center; padding: 18px 20px; border-radius: 16px; background: #FDF0F0">
-        <span style="font-size: 15px; font-weight: 800; color: #B42318; width: 64px">Antes</span>
+      <div class="ab-row" style="display: flex; gap: 14px; align-items: center; padding: 18px 20px; border-radius: 16px; background: #FDF0F0">
+        <span class="ab-tag" style="font-size: 15px; font-weight: 800; color: #B42318; width: 64px">Antes</span>
         <span style="font-size: 16px; color: #3A4256">"Lo pienso y vuelvo." Y no vuelve.</span>
       </div>
-      <div style="display: flex; gap: 14px; align-items: center; padding: 18px 20px; border-radius: 16px; background: #EAF0FF">
-        <span style="font-size: 15px; font-weight: 800; color: #1A4FD6; width: 64px">Con Wyro</span>
+      <div class="ab-row" style="display: flex; gap: 14px; align-items: center; padding: 18px 20px; border-radius: 16px; background: #EAF0FF">
+        <span class="ab-tag" style="font-size: 15px; font-weight: 800; color: #1A4FD6; width: 64px">Con Wyro</span>
         <span style="font-size: 16px; color: #3A4256">"Me lo llevo en 6 cuotas." Venta cerrada.</span>
       </div>
     </div>
@@ -245,10 +258,10 @@ details.faq[open] .faq-sign{transform:rotate(45deg)}
       
         <div style="flex: 1 1 260px; min-width: 0; padding: 28px; border-radius: 24px; background: #FFFFFF; display: flex; flex-direction: column; gap: 12px">
           <span style="width: 44px; height: 44px; border-radius: 12px; background: #E8F8EE; display: flex; align-items: center; justify-content: center">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
           </span>
-          <h3 style="margin: 0; font-size: 20px; font-weight: 800">Clientes que vuelven</h3>
-          <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #4A5266">El que compró en cuotas y pagó bien, vuelve a comprarte.</p>
+          <h3 style="margin: 0; font-size: 20px; font-weight: 800">Cobrás al contado</h3>
+          <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #4A5266">La venta completa, en el momento. Las cuotas las cobramos nosotros.</p>
         </div>
       
     </div>
@@ -276,6 +289,7 @@ details.faq[open] .faq-sign{transform:rotate(45deg)}
       
         <span style="padding: 14px 22px; border-radius: 999px; border: 1.5px solid #E1E5EE; font-size: 16px; font-weight: 600; color: #283048">Celulares y tecnología</span>
       
+        <span style="padding: 14px 22px; border-radius: 999px; border: 1.5px solid #E1E5EE; font-size: 16px; font-weight: 600; color: #283048">Casas de deportes</span>
         <span style="padding: 14px 22px; border-radius: 999px; border: 1.5px solid #E1E5EE; font-size: 16px; font-weight: 600; color: #283048">Motos y bicis</span>
       
     </div>
@@ -375,7 +389,7 @@ details.faq[open] .faq-sign{transform:rotate(45deg)}
       <div style="display: flex; flex-direction: column; gap: 12px; max-width: 320px">
         <span style="display: flex; align-items: center; gap: 10px; color: #FFFFFF">
           <img src="/wyro-icon.png" alt="Wyro" style="width: 34px; height: 34px; object-fit: contain; flex-shrink: 0">
-          <span style="font-weight: 800; font-size: 20px">wyro</span>
+          <span style="font-weight: 800; font-size: 20px">Wyro</span>
         </span>
         <span style="font-size: 15px">Tu dinero. Sin vueltas.</span>
       </div>
@@ -403,7 +417,7 @@ details.faq[open] .faq-sign{transform:rotate(45deg)}
 </footer>
 
 
-<a href="https://wa.me/5491121585520?text=Hola%2C%20tengo%20un%20comercio%20y%20quiero%20informaci%C3%B3n%20sobre%20Wyro" aria-label="Escribinos por WhatsApp" style="position: fixed; right: 24px; bottom: 24px; z-index: 50; width: 64px; height: 64px; border-radius: 50%; background: #16A34A; display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 30px rgba(22,163,74,0.35)">
+<a href="https://wa.me/5491121585520?text=Hola%2C%20tengo%20un%20comercio%20y%20quiero%20informaci%C3%B3n%20sobre%20Wyro" aria-label="Escribinos por WhatsApp" class="wa-float" style="position: fixed; right: 24px; bottom: 24px; z-index: 50; width: 64px; height: 64px; border-radius: 50%; background: #16A34A; display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 30px rgba(22,163,74,0.35)">
   <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 21l2.3-5.2A8.4 8.4 0 1 1 21 11.5z"/></svg>
 </a>
 </div>
