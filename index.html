@@ -18,6 +18,12 @@ button,input,select{font-family:inherit}
 details.faq summary::-webkit-details-marker{display:none}
 details.faq[open] .faq-sign{transform:rotate(45deg)}
 .faq-sign{transition:transform .2s}
+/* Antes / Con Wyro: etiqueta arriba de la frase, en todas las pantallas */
+.ab-row{flex-direction:column!important;align-items:flex-start!important;gap:4px!important}
+.ab-tag{width:auto!important;font-size:12px!important;font-weight:700!important;letter-spacing:1px;text-transform:uppercase}
+.ab-row span:not(.ab-tag){font-size:16px!important}
+/* Espacio para que el botón flotante de WhatsApp (64px a 24px del borde) no tape los links legales */
+footer{padding-bottom:110px}
 @media (max-width: 640px){ header nav{display:none!important} }
 @media (max-width: 640px){
   .nav-bar{flex-wrap:nowrap!important;gap:8px!important;padding:12px 16px!important}
@@ -25,9 +31,6 @@ details.faq[open] .faq-sign{transform:rotate(45deg)}
   .nav-logo img{width:28px!important;height:28px!important}
   .nav-ctas{flex-wrap:nowrap!important;gap:6px!important}
   .nav-ctas a{padding:9px 12px!important;font-size:12.5px!important;white-space:nowrap}
-  .ab-row{flex-direction:column!important;align-items:flex-start!important;gap:4px!important}
-  .ab-tag{width:auto!important;font-size:12px!important;font-weight:700!important;letter-spacing:1px;text-transform:uppercase}
-  .ab-row span:not(.ab-tag){font-size:16px!important}
   .wa-float{width:52px!important;height:52px!important;right:16px!important;bottom:16px!important}
   footer{padding-bottom:90px}
 }
